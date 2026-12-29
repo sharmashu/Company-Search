@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+ * Every color is a role, not a shade, so switching theme only swaps the values below.
+ * Text roles are at least 4.5:1 on every surface they are used on, in both themes.
+ */
+@theme {
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-page: #ffffff;
+  /* Fields, buttons and popovers. */
+  --color-raised: #ffffff;
+  /* Hover and quiet fills. */
+  --color-mist: #f6f7f9;
+  --color-line: #e5e8ec;
+  --color-ink: #16232f;
+  --color-muted: #586472;
+
+  --color-accent: #8a3a9c;
+  --color-accent-strong: #702c80;
+  --color-accent-tint: #f8f1fa;
+  --color-on-accent: #ffffff;
+
+  --color-active: #17603c;
+  --color-active-tint: #ebf6f0;
+  --color-merged: #2a5288;
+  --color-merged-tint: #eef4fb;
+  --color-struck: #9a2f2a;
+  --color-struck-tint: #fcf0ef;
+  --color-winding: #7c4a0a;
+  --color-winding-tint: #fdf5e6;
+
+  --color-backdrop: rgb(22 35 47 / 0.32);
+  --color-shade: rgb(22 35 47 / 0.05);
+  --color-shade-strong: rgb(22 35 47 / 0.1);
+  --shadow-soft: 0 1px 2px var(--color-shade);
+  --shadow-float: 0 8px 24px var(--color-shade-strong);
+  --shadow-lift: 0 1px 2px var(--color-shade), 0 6px 16px var(--color-shade);
+  --shadow-pressed: inset 0 1px 3px var(--color-shade-strong);
+
+  --animate-enter: enter 200ms ease-out;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #10151b;
+  --color-raised: #161c24;
+  --color-mist: #1b222b;
+  --color-line: #2a333e;
+  --color-ink: #e9edf2;
+  --color-muted: #9ca8b6;
+
+  --color-accent: #d6a0e4;
+  --color-accent-strong: #e6c0f0;
+  --color-accent-tint: #2a1f31;
+  --color-on-accent: #20102a;
+
+  --color-active: #86d3a8;
+  --color-active-tint: #15291f;
+  --color-merged: #9cc2ef;
+  --color-merged-tint: #18273a;
+  --color-struck: #f2a7a1;
+  --color-struck-tint: #351d1d;
+  --color-winding: #e8c07a;
+  --color-winding-tint: #302514;
+
+  --color-backdrop: rgb(4 7 10 / 0.62);
+  --color-shade: rgb(0 0 0 / 0.2);
+  --color-shade-strong: rgb(0 0 0 / 0.4);
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+    background: var(--color-page);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-page font-sans text-base text-ink antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  option {
+    background: var(--color-raised);
+    color: var(--color-ink);
+  }
+  ::selection {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-strong);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Only while the theme changes, so hovering and typing stay instant. */
+.theme-fade,
+.theme-fade * {
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    fill 200ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-fade,
+  .theme-fade * {
+    transition: none !important;
+  }
+}

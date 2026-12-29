@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company search</title>
+    <meta
+      name="description"
+      content="Look up a company by name, old name or CIN. Handles misspellings and tells apart companies with the same name."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Picks the theme before anything is painted, so the wrong one never flashes. -->
+    <style>
+      html {
+        background: #ffffff;
+      }
+      html[data-theme='dark'] {
+        background: #10151b;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (error) {}
+        var dark =
+          saved === 'dark' ||
+          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name=theme-color]').content = '#10151b'
+      })()
+    </script>
+    <meta property="og:title" content="Company search" />
+    <meta property="og:description" content="Look up a company by name, old name or CIN." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This page needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
